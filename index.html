@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="warm-lamp" data-carriage="traveling">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LoneTyper — Immersive Typewriter</title>
+  <meta name="description" content="A distraction-free immersive web typewriter with a warm tracking spotlight, brushed carriage rail, mechanical key sounds, and free open-source typewriter fonts." />
+  <meta name="theme-color" content="#1e1a2b" />
+  <meta property="og:title" content="LoneTyper — Immersive Typewriter" />
+  <meta property="og:description" content="Distraction-free writing under a warm moving lamp with mechanical typewriter audio and open-source vintage fonts." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LoneTyper — Immersive Typewriter" />
+  <meta name="twitter:description" content="Distraction-free writing under a warm moving lamp with mechanical typewriter audio and open-source vintage fonts." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23201b30'/%3E%3Ccircle cx='11' cy='16' r='2.5' fill='%2378efb0'/%3E%3Ccircle cx='17.5' cy='16' r='2.5' fill='%23e9858d'/%3E%3Ccircle cx='24' cy='16' r='2' fill='%23555'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport distraction-free canvas -->
+  <main class="desk" id="desk">
+
+    <!-- Layer 0: Paper background + grain -->
+    <div class="paper-bg" aria-hidden="true"></div>
+
+    <!-- Layer 1: Warm conical spotlight clipped strictly above the carriage rail -->
+    <div class="spotlight-layer" id="spotlightLayer" aria-hidden="true">
+      <div class="spotlight-beam" id="spotlightBeam">
+        <div class="beam-cone"></div>
+        <div class="beam-core"></div>
+        <div class="beam-pulse" id="beamPulse"></div>
+      </div>
+    </div>
+
+    <!-- Layer 2: Paper scroll viewport (strictly above the rail) -->
+    <section class="paper-stage" id="paperStage" aria-label="Manuscript editor">
+      <div class="paper-flow" id="paperFlow">
+        <!-- Synchronized rendered layer with search highlights & exact caret anchor -->
+        <div class="paper-render" id="paperRender" aria-hidden="true"></div>
+        <!-- Real accessible editable textarea overlaid pixel-for-pixel -->
+        <textarea
+          id="editor"
+          class="editor-input"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+          aria-label="Start typing your manuscript"
+          placeholder=""
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- Layer 3: Soft edge ambient vignette (keeps corners calm & moody) -->
+    <div class="ambient-vignette" aria-hidden="true"></div>
+    <!-- Adjustable ambient paper dimness layer -->
+    <div class="ambient-dim" id="ambientDim" aria-hidden="true"></div>
+
+    <!-- Layer 4: Unlit calm lower surface beneath the rail -->
+    <div class="lower-apron" aria-hidden="true"></div>
+
+    <!-- Layer 5: Full-width metallic carriage rail + shuttle pod + 3 LEDs + T-bar anvil -->
+    <div class="carriage-layer" id="carriageLayer" aria-hidden="true">
+      <div class="rail"></div>
+
+      <div class="shuttle-wrap" id="shuttleWrap">
+        <!-- T-bar printing hammer / typeguide protruding upward from shuttle -->
+        <div class="typeguide" id="typeguide">
+          <span class="typeguide-shadow"></span>
+          <span class="typeguide-anvil"></span>
+          <span class="typeguide-stem"></span>
+          <span class="typeguide-collar"></span>
+        </div>
+
+        <!-- Dark anodized plum-obsidian capsule pill with 3 status LEDs -->
+        <div class="shuttle-pod">
+          <span class="shuttle-gloss"></span>
+          <div class="led-group">
+            <span class="led led-typing" id="ledTyping" title="Keystrike"></span>
+            <span class="led led-live" id="ledLive" title="Editor ready"></span>
+            <span class="led led-margin" id="ledMargin" title="Margin warning"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thin ink caret locked directly above the T-bar anvil -->
+      <div class="ink-caret" id="inkCaret"></div>
+    </div>
+
+    <!-- Layer 6: Ultra-minimal floating top-right header (matching video) -->
+    <header class="floating-ui" id="floatingUi">
+      <div class="ui-row ui-row-top">
+        <span class="word-count" id="wordCount">0 words</span>
+
+        <button type="button" class="ui-btn" id="searchToggle" aria-expanded="false" aria-controls="searchPanel" title="Search (Ctrl/Cmd+F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span>Search</span>
+        </button>
+
+        <button type="button" class="ui-btn ui-icon-btn" id="moreToggle" aria-expanded="false" aria-controls="moreMenu" title="More options">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="1.75"></circle>
+            <circle cx="12" cy="12" r="1.75"></circle>
+            <circle cx="12" cy="18.5" r="1.75"></circle>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ui-row ui-row-sub">
+        <button type="button" class="ui-btn ui-font-chip" id="fontQuickToggle" aria-expanded="false" aria-controls="modesPanel" title="Switch typewriter font">
+          <span class="font-chip-glyph">Aa</span>
+          <span id="currentFontLabel">Special Elite</span>
+        </button>
+
+        <button type="button" class="ui-btn ui-modes-btn" id="modesToggle" aria-expanded="false" aria-controls="modesPanel">
+          <span>Writing modes</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+            <path d="M19 15l.8 2 .2.8 1.2.4-1.2.5-.8 1.9-.8-1.9-1.2-.5 1.2-.4.8-2z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Search Popover -->
+    <div class="popover search-panel" id="searchPanel" hidden>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Find in manuscript..." autocomplete="off" spellcheck="false" />
+      <span class="search-count" id="searchCount">0/0</span>
+      <button type="button" class="pop-icon-btn" id="searchPrev" title="Previous match" aria-label="Previous match">↑</button>
+      <button type="button" class="pop-icon-btn" id="searchNext" title="Next match" aria-label="Next match">↓</button>
+      <button type="button" class="pop-icon-btn" id="searchClose" title="Close search" aria-label="Close search">×</button>
+    </div>
+
+    <!-- Floating Overflow Menu -->
+    <div class="popover more-menu" id="moreMenu" hidden>
+      <button type="button" class="menu-item" id="btnNewBlank">New blank page</button>
+      <button type="button" class="menu-item" id="btnLoadDemo">Load starter text</button>
+      <button type="button" class="menu-item" id="btnCopyAll">Copy manuscript</button>
+      <div class="menu-divider"></div>
+      <button type="button" class="menu-item" id="btnExportTxt">Export as .txt</button>
+      <button type="button" class="menu-item" id="btnExportMd">Export as .md</button>
+      <div class="menu-divider"></div>
+      <button type="button" class="menu-item" id="btnFullscreen">Toggle fullscreen</button>
+    </div>
+
+    <!-- Floating Writing Modes & Font Selector Panel -->
+    <aside class="popover modes-panel" id="modesPanel" aria-label="Writing modes and settings" hidden>
+      <div class="panel-header">
+        <h2>Writing modes</h2>
+        <button type="button" class="pop-icon-btn" id="modesClose" aria-label="Close writing modes">×</button>
+      </div>
+
+      <!-- Font Chooser (all uploaded typewriter fonts) -->
+      <div class="panel-section">
+        <div class="section-label">Typewriter Font</div>
+        <div class="font-grid" id="fontGrid" role="radiogroup" aria-label="Choose typewriter font">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Theme / Lighting -->
+      <div class="panel-section">
+        <div class="section-label">Atmosphere</div>
+        <div class="segmented" id="themeGroup" role="radiogroup" aria-label="Lighting theme">
+          <button type="button" class="seg-btn active" data-theme-value="warm-lamp">Warm Lamp</button>
+          <button type="button" class="seg-btn" data-theme-value="moonlit">Moonlit</button>
+          <button type="button" class="seg-btn" data-theme-value="paper-day">Paper Day</button>
+        </div>
+      </div>
+
+      <!-- Carriage Behavior -->
+      <div class="panel-section">
+        <div class="section-label">Carriage Mode</div>
+        <div class="segmented" id="carriageGroup" role="radiogroup" aria-label="Carriage movement">
+          <button type="button" class="seg-btn active" data-carriage-value="traveling">Traveling Shuttle</button>
+          <button type="button" class="seg-btn" data-carriage-value="centered">Centered Hammer</button>
+        </div>
+      </div>
+
+      <!-- Typography & Lighting Sliders -->
+      <div class="panel-section">
+        <div class="section-label">Display &amp; Lighting</div>
+        <div class="slider-row">
+          <label for="fontSizeSlider">Font size</label>
+          <span id="fontSizeVal">21px</span>
+        </div>
+        <input type="range" id="fontSizeSlider" min="15" max="32" step="1" value="21" />
+
+        <div class="slider-row">
+          <label for="dimSlider">Paper dimness</label>
+          <span id="dimVal">38%</span>
+        </div>
+        <input type="range" id="dimSlider" min="0" max="75" step="5" value="38" />
+
+        <div class="slider-row">
+          <label for="spotlightSlider">Lamp beam</label>
+          <span id="spotlightVal">110%</span>
+        </div>
+        <input type="range" id="spotlightSlider" min="0" max="140" step="5" value="110" />
+      </div>
+
+      <!-- Sound Controls -->
+      <div class="panel-section">
+        <div class="toggle-row">
+          <label for="soundToggle">Mechanical sound</label>
+          <input type="checkbox" id="soundToggle" class="toggle-switch" checked />
+        </div>
+        <div class="slider-row">
+          <label for="volumeSlider">Key volume</label>
+          <span id="volumeVal">65%</span>
+        </div>
+        <input type="range" id="volumeSlider" min="0" max="100" step="5" value="65" />
+        <div class="toggle-row">
+          <label for="bellToggle">Margin bell</label>
+          <input type="checkbox" id="bellToggle" class="toggle-switch" checked />
+        </div>
+        <div class="toggle-row">
+          <label for="inkToggle">Vintage ink jitter</label>
+          <input type="checkbox" id="inkToggle" class="toggle-switch" checked />
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        LoneTyper · OFL &amp; Apache 2.0 fonts · <span>Ctrl+F</span> search
+      </div>
+    </aside>
+
+    <!-- Subtle transient toast feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

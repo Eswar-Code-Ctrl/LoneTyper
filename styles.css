@@ -1,0 +1,1237 @@
+/* ==========================================================================
+   Self-Hosted Open-Source Fonts (SIL OFL 1.1 & Apache License 2.0)
+   100% free for personal, public web, and commercial use.
+   ========================================================================== */
+@font-face {
+  font-family: "Special Elite";
+  src: url("fonts/special-elite-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cutive Mono";
+  src: url("fonts/cutive-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Theme Tokens
+   ========================================================================== */
+:root {
+  --rail-y: 67vh;
+  --shuttle-x: 340px;
+  --shuttle-ease: transform 65ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --flow-x: 0px;
+  --flow-y: 0px;
+  --flow-ease: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --editor-font: "Special Elite", "Courier Prime", ui-monospace, "Courier New", monospace;
+  --editor-weight: 400;
+  --editor-size: 21px;
+  --editor-leading: 1.85;
+  --editor-tracking: 0.015em;
+  --beam-opacity: 1.1;
+  --ambient-dim: 0.38;
+  --margin-x: clamp(28px, 8vw, 140px);
+  --col-max: 72ch;
+
+  /* Default: Warm Lamp (dimmer, softer studio paper so the warm beam pops comfortably) */
+  --paper-top: #8f95a3;
+  --paper-mid: #9ba1b0;
+  --paper-low: #949aa8;
+  --below-bg: #888e9c;
+  --ink: #16171d;
+  --ink-shadow: 0 0 0.45px rgba(20, 22, 28, 0.42);
+  --selection-bg: rgba(244, 188, 92, 0.38);
+  --mark-bg: rgba(255, 198, 92, 0.52);
+  --mark-active-bg: rgba(235, 138, 48, 0.82);
+  --vignette-edge: rgba(28, 32, 44, 0.56);
+  --vignette-top: rgba(24, 28, 40, 0.36);
+
+  --cone-a: rgba(255, 228, 152, 0.96);
+  --cone-b: rgba(248, 204, 114, 0.72);
+  --cone-c: rgba(234, 186, 108, 0.32);
+  --cone-d: rgba(212, 174, 116, 0.04);
+  --core-a: rgba(255, 240, 188, 0.98);
+  --core-b: rgba(252, 208, 118, 0.62);
+
+  --rail-shadow: 0 5px 16px rgba(10, 12, 20, 0.52), 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shuttle-bg: linear-gradient(180deg, #433a5a 0%, #261f38 30%, #171324 72%, #1d182d 100%);
+  --shuttle-border: rgba(220, 210, 245, 0.28);
+  --shuttle-shadow: 0 6px 18px rgba(8, 6, 18, 0.62), 0 1px 3px rgba(0, 0, 0, 0.45);
+  --anvil-bg: linear-gradient(90deg, #3c3e48 0%, #b9bfc9 32%, #dfe4ec 50%, #9fa6b3 72%, #3a3c46 100%);
+  --stem-bg: linear-gradient(90deg, #434650 0%, #cfd5de 48%, #5b606c 100%);
+
+  /* High-clarity smoked-obsidian floating UI (matches shuttle pod, zero glare!) */
+  --chip-bg: rgba(24, 22, 34, 0.76);
+  --chip-bg-hover: rgba(34, 30, 48, 0.92);
+  --chip-border: rgba(255, 255, 255, 0.16);
+  --chip-shadow: 0 4px 14px rgba(10, 12, 20, 0.26);
+  --ui-ink: #f4f2ec;
+  --ui-ink-hover: #ffffff;
+  --ui-muted: rgba(235, 232, 226, 0.76);
+  --panel-bg: rgba(22, 20, 32, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --panel-shadow: 0 22px 54px rgba(6, 8, 16, 0.56), 0 2px 10px rgba(0, 0, 0, 0.28);
+  --panel-item-hover: rgba(255, 255, 255, 0.1);
+  --panel-card-bg: rgba(255, 255, 255, 0.05);
+  --panel-item-active: #f2c879;
+  --panel-item-active-ink: #191624;
+  --accent: #f2c879;
+  --caret-color: #191b22;
+}
+
+/* Moonlit theme (dark atmospheric mode) */
+[data-theme="moonlit"] {
+  --paper-top: #151923;
+  --paper-mid: #1b202d;
+  --paper-low: #151922;
+  --below-bg: #11151e;
+  --ink: #efebe0;
+  --ink-shadow: 0 0 0.65px rgba(255, 242, 210, 0.25);
+  --selection-bg: rgba(244, 198, 118, 0.3);
+  --mark-bg: rgba(244, 198, 118, 0.38);
+  --mark-active-bg: rgba(244, 168, 76, 0.68);
+  --vignette-edge: rgba(4, 6, 12, 0.66);
+  --vignette-top: rgba(4, 6, 12, 0.44);
+
+  --cone-a: rgba(255, 218, 146, 0.36);
+  --cone-b: rgba(232, 190, 122, 0.2);
+  --cone-c: rgba(188, 164, 138, 0.09);
+  --cone-d: rgba(140, 136, 150, 0.02);
+  --core-a: rgba(255, 224, 156, 0.4);
+  --core-b: rgba(240, 192, 112, 0.17);
+
+  --rail-shadow: 0 5px 18px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.08);
+  --chip-bg: rgba(28, 32, 46, 0.8);
+  --chip-bg-hover: rgba(42, 48, 66, 0.94);
+  --chip-border: rgba(255, 255, 255, 0.16);
+  --panel-bg: rgba(22, 26, 38, 0.93);
+  --panel-border: rgba(255, 255, 255, 0.15);
+  --panel-item-active: #f2c879;
+  --panel-item-active-ink: #191624;
+  --accent: #f2c879;
+  --caret-color: #f4d392;
+}
+
+/* Paper Day theme (soft warm parchment — comfortable, never glaring) */
+[data-theme="paper-day"] {
+  --paper-top: #d1ccc2;
+  --paper-mid: #ddd8ce;
+  --paper-low: #d4cfc5;
+  --below-bg: #c8c2b7;
+  --ink: #201e1a;
+  --ink-shadow: 0 0 0.4px rgba(34, 32, 28, 0.3);
+  --vignette-edge: rgba(84, 76, 62, 0.28);
+  --vignette-top: rgba(84, 76, 62, 0.16);
+
+  --cone-a: rgba(255, 222, 140, 0.76);
+  --cone-b: rgba(248, 200, 108, 0.46);
+  --cone-c: rgba(238, 188, 106, 0.18);
+  --cone-d: rgba(230, 192, 128, 0.02);
+  --core-a: rgba(255, 236, 174, 0.84);
+  --core-b: rgba(252, 206, 118, 0.38);
+
+  --chip-bg: rgba(252, 250, 245, 0.86);
+  --chip-bg-hover: rgba(255, 255, 255, 0.98);
+  --chip-border: rgba(34, 32, 28, 0.16);
+  --chip-shadow: 0 4px 12px rgba(48, 42, 32, 0.14);
+  --ui-ink: #1e1c18;
+  --ui-ink-hover: #000000;
+  --ui-muted: rgba(34, 32, 28, 0.68);
+  --panel-bg: rgba(252, 250, 246, 0.94);
+  --panel-border: rgba(34, 32, 28, 0.16);
+  --panel-shadow: 0 18px 46px rgba(42, 38, 30, 0.22), 0 2px 8px rgba(42, 38, 30, 0.08);
+  --panel-item-hover: rgba(34, 32, 28, 0.08);
+  --panel-card-bg: rgba(34, 32, 28, 0.03);
+  --panel-item-active: #231e33;
+  --panel-item-active-ink: #f7f4ec;
+  --accent: #2c2540;
+  --caret-color: #1f1d19;
+}
+
+/* ==========================================================================
+   Reset & Locked Full-Screen Desk
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--below-bg);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: text;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Layer 0: Paper Surface + Subtle Analog Grain
+   ========================================================================== */
+.paper-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    var(--paper-top) 0%,
+    var(--paper-mid) 52%,
+    var(--paper-low) var(--rail-y),
+    var(--below-bg) var(--rail-y),
+    var(--below-bg) 100%
+  );
+  transition: background 320ms ease;
+}
+
+.paper-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ==========================================================================
+   Layer 1: Conical Warm Spotlight Beam (strictly clipped above rail!)
+   ========================================================================== */
+.spotlight-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--rail-y);
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--beam-opacity);
+  transition: opacity 220ms ease;
+}
+
+.spotlight-beam {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1120px;
+  height: 760px;
+  transform: translate3d(calc(var(--shuttle-x) - 50%), 0, 0);
+  transition: var(--shuttle-ease);
+  will-change: transform;
+}
+
+/* Wide crisp-feathered V-shaped upward lamp cone matching the video */
+.beam-cone {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from -58deg at 50% 100%,
+    transparent 0deg,
+    var(--cone-d) 4deg,
+    var(--cone-c) 11deg,
+    var(--cone-b) 24deg,
+    var(--cone-a) 58deg,
+    var(--cone-b) 92deg,
+    var(--cone-c) 105deg,
+    var(--cone-d) 112deg,
+    transparent 116deg
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 52% 70% at 50% 100%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 28%,
+    rgba(0, 0, 0, 0.68) 54%,
+    rgba(0, 0, 0, 0.2) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 52% 70% at 50% 100%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 28%,
+    rgba(0, 0, 0, 0.68) 54%,
+    rgba(0, 0, 0, 0.2) 78%,
+    transparent 100%
+  );
+  filter: blur(11px);
+}
+
+/* Focused warm tungsten pool just above the shuttle anvil */
+.beam-core {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 520px;
+  height: 290px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 52% 62% at 50% 96%,
+    var(--core-a) 0%,
+    var(--core-b) 42%,
+    rgba(246, 198, 114, 0.14) 70%,
+    transparent 100%
+  );
+  filter: blur(9px);
+}
+
+/* Subtle tungsten pulse on keystrike */
+.beam-pulse {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 240px;
+  height: 150px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 50% 60% at 50% 95%,
+    rgba(255, 240, 192, 0.52) 0%,
+    transparent 74%
+  );
+  opacity: 0;
+  filter: blur(12px);
+}
+
+.beam-pulse.flash {
+  animation: tungstenPulse 150ms ease-out;
+}
+
+@keyframes tungstenPulse {
+  0% { opacity: 0.9; transform: translateX(-50%) scale(1.06); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1); }
+}
+
+/* ==========================================================================
+   Layer 2: Paper Scroll Stage & Synchronized Editor
+   ========================================================================== */
+.paper-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--rail-y) - 29px);
+  z-index: 3;
+  overflow: hidden;
+}
+
+.paper-flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(calc(100vw - var(--margin-x) * 2), var(--col-max));
+  margin-left: max(var(--margin-x), calc((100vw - var(--col-max)) / 2));
+  transform: translate3d(var(--flow-x), var(--flow-y), 0);
+  transition: var(--flow-ease);
+  will-change: transform;
+}
+
+[data-carriage="centered"] .paper-flow {
+  margin-left: 0;
+  width: min(86vw, var(--col-max));
+}
+
+.paper-render,
+.editor-input {
+  margin: 0;
+  padding: 20px 0 8px 0;
+  width: 100%;
+  font-family: var(--editor-font);
+  font-weight: var(--editor-weight);
+  font-size: var(--editor-size);
+  line-height: var(--editor-leading);
+  letter-spacing: var(--editor-tracking);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+
+.paper-render {
+  color: var(--ink);
+  text-shadow: var(--ink-shadow);
+  pointer-events: none;
+  min-height: 1.85em;
+  user-select: none;
+}
+
+/* Slight organic vintage ink feel when enabled */
+.desk[data-ink-jitter="true"] .paper-render .glyph-char {
+  display: inline;
+  text-shadow: 0 0.25px 0.5px rgba(24, 26, 32, 0.34);
+}
+
+.paper-render .search-mark {
+  background: var(--mark-bg);
+  border-radius: 2px;
+  color: inherit;
+}
+
+.paper-render .search-mark.current {
+  background: var(--mark-active-bg);
+  box-shadow: 0 0 0 1px rgba(180, 92, 24, 0.35);
+}
+
+.caret-anchor {
+  display: inline-block;
+  width: 0;
+  height: 1.15em;
+  vertical-align: text-bottom;
+  position: relative;
+}
+
+.editor-input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  -webkit-text-fill-color: transparent;
+  user-select: text;
+}
+
+.editor-input::selection {
+  background: var(--selection-bg);
+  color: transparent;
+}
+
+/* ==========================================================================
+   Layer 3: Quiet Upper-Edge Vignette + Adjustable Ambient Paper Dim
+   ========================================================================== */
+.ambient-vignette {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--rail-y);
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 82% at 50% 84%, transparent 34%, var(--vignette-edge) 100%),
+    linear-gradient(180deg, var(--vignette-top) 0%, transparent 28%);
+}
+
+/* Sits UNDER spotlight cone (z-index: 1) so the lamp beam slices cleanly through the dimness! */
+.ambient-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #141722;
+  opacity: calc(var(--ambient-dim) * 0.42);
+  transition: opacity 220ms ease;
+}
+
+[data-theme="moonlit"] .ambient-dim {
+  opacity: calc(var(--ambient-dim) * 0.55);
+}
+
+[data-theme="paper-day"] .ambient-dim {
+  background: #3a3428;
+  opacity: calc(var(--ambient-dim) * 0.24);
+}
+
+/* ==========================================================================
+   Layer 4: Lower Unlit Surface Beneath Rail
+   ========================================================================== */
+.lower-apron {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--rail-y);
+  bottom: 0;
+  z-index: 4;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 18, 28, 0.28) 0%,
+    rgba(16, 18, 28, 0.08) 18px,
+    transparent 52px
+  ), var(--below-bg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Layer 5: Brushed Metallic Rail, Capsule Shuttle, 3 LEDs & T-bar Hammer
+   ========================================================================== */
+.carriage-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--rail-y);
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Full-width cylindrical steel rail */
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4.5px;
+  height: 9px;
+  background: linear-gradient(
+    180deg,
+    #12151d 0%,
+    #4c576b 18%,
+    #b6c3d6 31%,
+    #667388 44%,
+    #202633 60%,
+    #141923 78%,
+    #485265 92%,
+    #141820 100%
+  );
+  box-shadow: var(--rail-shadow);
+}
+
+/* Sliding shuttle assembly (pill strictly dead-center on the steel rail) */
+.shuttle-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--shuttle-x) - 50%), -12px, 0);
+  transition: var(--shuttle-ease);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* T-bar metallic hammer / typeguide rising straight out of the shuttle top */
+.typeguide {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 2px);
+  transform: translateX(-50%);
+  width: 22px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: center bottom;
+}
+
+.typeguide.striking {
+  animation: hammerStrike 95ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hammerStrike {
+  0% { transform: translateX(-50%) translateY(0) scaleY(1); }
+  38% { transform: translateX(-50%) translateY(-7px) scaleY(1.1); }
+  100% { transform: translateX(-50%) translateY(0) scaleY(1); }
+}
+
+.typeguide-anvil {
+  width: 17px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--anvil-bg);
+  box-shadow: 0 1px 3px rgba(18, 18, 24, 0.35), 0 0 0 0.5px rgba(25, 28, 36, 0.25);
+  z-index: 2;
+}
+
+.typeguide-stem {
+  width: 3px;
+  height: 13px;
+  background: var(--stem-bg);
+  box-shadow: 1px 1px 3px rgba(18, 18, 24, 0.3);
+  z-index: 1;
+}
+
+.typeguide-collar {
+  width: 10px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #5e5a6d 0%, #241f32 100%);
+  margin-top: -1px;
+}
+
+.typeguide-shadow {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(28, 24, 18, 0.2), transparent 72%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Dark anodized obsidian-plum capsule pod */
+.shuttle-pod {
+  position: relative;
+  width: 72px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--shuttle-bg);
+  border: 1px solid var(--shuttle-border);
+  box-shadow: var(--shuttle-shadow);
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+  overflow: hidden;
+}
+
+/* Glossy curved metallic top rim highlight */
+.shuttle-gloss {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 2px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(225, 218, 245, 0.36) 0%,
+    rgba(190, 180, 220, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+/* Three micro status LEDs on left side of shuttle */
+.led-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5.5px;
+  margin-left: 1px;
+  margin-top: 1px;
+}
+
+.led {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+/* Dot 1: Typing LED (soft peach when idle, mint green when actively typing) */
+.led-typing {
+  background: rgba(236, 182, 174, 0.7);
+  box-shadow: 0 0 4px rgba(236, 182, 174, 0.45);
+}
+
+.led-typing.active {
+  background: #78efb0;
+  box-shadow: 0 0 6px rgba(120, 239, 176, 0.92), 0 0 12px rgba(96, 228, 160, 0.45);
+}
+
+/* Dot 2: Editor live LED (warm coral-rose) */
+.led-live.active {
+  background: #e9858d;
+  box-shadow: 0 0 5px rgba(233, 133, 141, 0.78);
+}
+
+/* Dot 3: Margin bell warning LED */
+.led-margin.active {
+  background: #f5ab4f;
+  box-shadow: 0 0 6px rgba(245, 171, 79, 0.92);
+}
+
+/* Crisp vertical ink caret right above the T-bar anvil head */
+.ink-caret {
+  position: absolute;
+  left: 0;
+  top: -40px;
+  width: 1.5px;
+  height: 0.98em;
+  font-size: var(--editor-size);
+  background: var(--caret-color);
+  border-radius: 1px;
+  transform: translate3d(var(--shuttle-x), -100%, 0);
+  transition: var(--shuttle-ease), opacity 120ms ease;
+  will-change: transform;
+  opacity: 0.78;
+}
+
+.ink-caret.blink {
+  animation: caretBlink 1.05s steps(1, end) infinite;
+}
+
+.desk:not(.focused) .ink-caret {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 0.9; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Layer 6: High-Clarity Floating Top-Right Pill Controls
+   ========================================================================== */
+.floating-ui {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  cursor: default;
+  user-select: none;
+  font-family: var(--ui-font);
+}
+
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-row-sub {
+  gap: 8px;
+  transition: opacity 150ms ease;
+}
+
+.desk.search-open .ui-row-sub {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.word-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  box-shadow: var(--chip-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ui-btn {
+  appearance: none;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ui-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ui-ink);
+  box-shadow: var(--chip-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ui-btn:hover,
+.ui-btn[aria-expanded="true"] {
+  color: var(--ui-ink-hover);
+  background: var(--chip-bg-hover);
+  border-color: rgba(242, 200, 121, 0.55);
+}
+
+.ui-btn:active {
+  transform: scale(0.97);
+}
+
+.ui-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ui-icon-btn {
+  padding: 6px 8px;
+}
+
+.ui-font-chip {
+  font-size: 12.5px;
+  color: var(--ui-ink);
+  gap: 6px;
+}
+
+.font-chip-glyph {
+  font-family: var(--editor-font);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ui-modes-btn svg {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Popovers (Search, More Menu, Writing Modes + Font Chooser)
+   ========================================================================== */
+.popover {
+  position: fixed;
+  z-index: 30;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ui-ink-hover);
+  cursor: default;
+  user-select: none;
+  animation: popIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popover[hidden] {
+  display: none !important;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pop-icon-btn {
+  appearance: none;
+  border: 0;
+  background: var(--panel-card-bg);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--ui-ink);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pop-icon-btn:hover {
+  background: var(--panel-item-hover);
+  color: var(--ui-ink-hover);
+}
+
+/* Search Bar */
+.search-panel {
+  top: 56px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px 7px 13px;
+  min-width: 316px;
+}
+
+.search-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: inherit;
+  font-family: var(--ui-font);
+  min-width: 135px;
+}
+
+.search-input::placeholder {
+  color: var(--ui-muted);
+}
+
+.search-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 0 3px;
+}
+
+/* Overflow More Menu */
+.more-menu {
+  top: 56px;
+  right: 20px;
+  width: 224px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-family: var(--ui-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ui-ink);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.menu-item:hover {
+  background: var(--panel-item-hover);
+  color: var(--ui-ink-hover);
+}
+
+.menu-divider {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--panel-border);
+}
+
+/* Writing Modes Panel (with full Font Chooser) */
+.modes-panel {
+  top: 88px;
+  right: 20px;
+  width: 344px;
+  max-height: calc(100vh - 102px);
+  overflow-y: auto;
+  padding: 12px 15px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--ui-font);
+}
+
+.modes-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.modes-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+[data-theme="paper-day"] .modes-panel::-webkit-scrollbar-thumb {
+  background: rgba(34, 32, 28, 0.22);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+/* Live Font Chooser Cards */
+.font-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.font-card {
+  appearance: none;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-card-bg);
+  border-radius: 10px;
+  padding: 7px 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ui-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.font-card:hover {
+  background: var(--panel-item-hover);
+  border-color: rgba(242, 200, 121, 0.45);
+}
+
+.font-card.active {
+  background: var(--panel-item-active);
+  color: var(--panel-item-active-ink);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.font-card-sample {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.font-card-name {
+  font-family: var(--ui-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.font-card-meta {
+  font-family: var(--ui-font);
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Segmented controls */
+.segmented {
+  display: flex;
+  background: var(--panel-card-bg);
+  border: 1px solid var(--panel-border);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.seg-btn {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--ui-ink-hover);
+  background: var(--panel-item-hover);
+}
+
+.seg-btn.active {
+  background: var(--panel-item-active);
+  color: var(--panel-item-active-ink);
+}
+
+/* Sliders & Toggles */
+.slider-row,
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ui-ink);
+}
+
+.slider-row span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: -2px 0 3px;
+  height: 5px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle-switch {
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 21px;
+  border-radius: 999px;
+  background: rgba(180, 184, 198, 0.3);
+  border: 1px solid var(--panel-border);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+  margin: 0;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle-switch:checked {
+  background: var(--panel-item-active);
+  border-color: transparent;
+}
+
+.toggle-switch:checked::after {
+  transform: translateX(17px);
+  background: #191624;
+}
+
+[data-theme="paper-day"] .toggle-switch:checked::after {
+  background: #ffffff;
+}
+
+.panel-footer {
+  padding-top: 7px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ui-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.panel-footer span {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 40;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(24, 22, 34, 0.88);
+  color: #f5f2eb;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  :root {
+    --rail-y: 62vh;
+    --margin-x: 22px;
+    --editor-size: 17px;
+  }
+
+  .floating-ui {
+    top: 12px;
+    right: 14px;
+  }
+
+  .modes-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    top: 70px;
+  }
+
+  .search-panel {
+    right: 12px;
+    left: 12px;
+    min-width: 0;
+  }
+}
